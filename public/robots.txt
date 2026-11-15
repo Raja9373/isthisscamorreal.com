@@ -1,10 +1,21 @@
+# robots.txt for IsThisScamOrReal.com
+# Global Free Scam Checker & World Scampedia (300+ Verified Scams)
+
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin
 
-User-agent: GPTBot
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
 Allow: /
 
 User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
 Allow: /
 
 User-agent: Google-Extended
@@ -16,4 +27,8 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://isthisscamorreal.com/sitemap.xml
+User-agent: Applebot
+Allow: /
+
+Sitemap: https://www.isthisscamorreal.com/sitemap.xml
+Sitemap: https://www.isthisscamorreal.com/sitemap-index.xml
