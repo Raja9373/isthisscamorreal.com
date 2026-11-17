@@ -64,9 +64,29 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/((?!api/|og-image\\.jpg|sitemap.*\\.xml|robots\\.txt|ads\\.txt|manifest\\.json|favicon\\.svg|scams-data\\.js|.*\\..*).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/home", "destination": "/index.html" },
+    { "source": "/scam-database", "destination": "/index.html" },
+    { "source": "/scampedia", "destination": "/index.html" },
+    { "source": "/link-checker", "destination": "/index.html" },
+    { "source": "/number-lookup", "destination": "/index.html" },
+    { "source": "/email-checker", "destination": "/index.html" },
+    { "source": "/job-checker", "destination": "/index.html" },
+    { "source": "/crypto-checker", "destination": "/index.html" },
+    { "source": "/shop-checker", "destination": "/index.html" },
+    { "source": "/how-to-check-scam", "destination": "/index.html" },
+    { "source": "/blog", "destination": "/index.html" },
+    { "source": "/free-tools", "destination": "/index.html" },
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/editorial-policy", "destination": "/index.html" },
+    { "source": "/contact", "destination": "/index.html" },
+    { "source": "/privacy-policy", "destination": "/index.html" },
+    { "source": "/privacy", "destination": "/index.html" },
+    { "source": "/terms", "destination": "/index.html" },
+    { "source": "/terms-and-conditions", "destination": "/index.html" },
+    { "source": "/backlink-outreach", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/scam/:slug*", "destination": "/index.html" },
+    { "source": "/category/:slug*", "destination": "/index.html" },
+    { "source": "/country/:slug*", "destination": "/index.html" }
   ]
 }
