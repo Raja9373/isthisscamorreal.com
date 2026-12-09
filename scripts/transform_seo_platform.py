@@ -24,7 +24,7 @@ print(f"Loaded {len(categories_list)} categories from public/scams-data.js")
 
 # 2. Generate Sitemaps (sitemap-pages.xml, sitemap-scams.xml, sitemap-index.xml, sitemap.xml)
 BASE_URL = "https://www.isthisscamorreal.com"
-TODAY = "2026-11-15"
+TODAY = "2026-12-08"
 
 core_and_tool_pages = [
     ("/", "daily", "1.0"),
@@ -41,7 +41,6 @@ core_and_tool_pages = [
     ("/about", "monthly", "0.75"),
     ("/privacy-policy", "monthly", "0.60"),
     ("/terms", "monthly", "0.60"),
-    ("/backlink-outreach", "monthly", "0.70"),
 ]
 
 category_pages = [
@@ -162,50 +161,3 @@ Sitemap: {BASE_URL}/sitemap-index.xml
 with open(os.path.join(ROOT, "public", "robots.txt"), "w", encoding="utf-8") as f:
     f.write(robots_txt)
 print("Updated public/robots.txt")
-
-# 4. Update vercel.json
-vercel_config = {
-  "cleanUrls": True,
-  "trailingSlash": False,
-  "headers": [
-    {
-      "source": "/og-image.jpg",
-      "headers": [
-        { "key": "Content-Type", "value": "image/jpeg" },
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
-        { "key": "Access-Control-Allow-Origin", "value": "*" }
-      ]
-    },
-    {
-      "source": "/(sitemap.*\\.xml)",
-      "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" }
-      ]
-    },
-    {
-      "source": "/robots.txt",
-      "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" }
-      ]
-    },
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-      ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/((?!api/|og-image\\.jpg|sitemap.*\\.xml|robots\\.txt|ads\\.txt|manifest\\.json|favicon\\.svg|scams-data\\.js|.*\\..*).*)",
-      "destination": "/index.html"
-    }
-  ]
-}
-with open(os.path.join(ROOT, "vercel.json"), "w", encoding="utf-8") as f:
-    json.dump(vercel_config, f, indent=2)
-print("Updated vercel.json")
