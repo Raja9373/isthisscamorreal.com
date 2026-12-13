@@ -63,8 +63,23 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "isthisscamorreal.com"
+        }
+      ],
+      "destination": "https://www.isthisscamorreal.com/$1",
+      "statusCode": 301
+    }
+  ],
   "rewrites": [
     { "source": "/home", "destination": "/index.html" },
+    { "source": "/scam-alerts", "destination": "/scam-alerts.html" },
+    { "source": "/report-scam", "destination": "/report-scam.html" },
     { "source": "/scam-database", "destination": "/scam-database.html" },
     { "source": "/scampedia", "destination": "/scam-database.html" },
     { "source": "/link-checker", "destination": "/link-checker.html" },

@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.isthisscamorreal.com/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.isthisscamorreal.com/" />
@@ -12,188 +12,344 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.isthisscamorreal.com/" />
   </url>
   <url>
+    <loc>https://www.isthisscamorreal.com/scam-alerts</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/report-scam</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.isthisscamorreal.com/scam-database</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/how-to-check-scam</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/blog</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/link-checker</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/number-lookup</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/email-checker</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/job-checker</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/crypto-checker</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/shop-checker</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/free-tools</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/about</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/privacy-policy</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/terms</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
+    <loc>https://www.isthisscamorreal.com/tools/website-legitimacy-checker</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/tools/phishing-email-sms-checker</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/tools/app-legitimacy-checker</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/tools/crypto-investment-scam-checker</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/public-govdelivery-com</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/erstatement-com</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/receivecodes-com</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/mycheckfree-com</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/noreply-docusign</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/usps-tracking-sms</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/amazon-account-alert</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/paypal-service-email</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/irs-tax-notice-scam</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/whatsapp-job-offer-scam</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/telegram-prepaid-task-scam</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/fedex-dhl-customs-fee</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/apple-id-icloud-suspension</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/microsoft-security-alert</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/netflix-billing-update</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/bank-kyc-update-sms</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/geek-squad-mcafee-invoice</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/toll-road-unpaid-text</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/instagram-verified-copyright-dm</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.isthisscamorreal.com/check/india-post-tracking-sms</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.isthisscamorreal.com/category/investment-crypto</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/category/job-employment</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/category/phishing-message</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/category/call-impersonation</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/category/romance-sextortion</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/category/shopping-ecommerce</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/category/govt-lottery</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/category/banking-financial</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/category/tech-ransomware</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/category/classic-tricks</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/country/india</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/country/usa</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/country/uk</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/country/australia</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/country/canada</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/country/pakistan</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/country/uae</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://www.isthisscamorreal.com/country/global</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>

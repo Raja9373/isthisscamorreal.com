@@ -1,9 +1,12 @@
 import fs from 'fs';
 import path from 'path';
+import { createRequire } from 'module';
 
+const require = createRequire(import.meta.url);
 const distDir = path.resolve(process.cwd(), 'dist');
 const indexHtmlPath = path.join(distDir, 'index.html');
 const scamsDataPath = path.resolve(process.cwd(), 'public', 'scams-data.js');
+const intelDataPath = path.resolve(process.cwd(), 'public', 'scam-intel-data.js');
 
 if (!fs.existsSync(indexHtmlPath)) {
   console.error('dist/index.html not found. Run vite build first.');
@@ -11,6 +14,17 @@ if (!fs.existsSync(indexHtmlPath)) {
 }
 if (!fs.existsSync(scamsDataPath)) {
   console.error('public/scams-data.js not found.');
+  process.exit(1);
+}
+if (!fs.existsSync(intelDataPath)) {
+  console.error('public/scam-intel-data.js not found.');
+  process.exit(1);
+}
+
+require(intelDataPath);
+const INTEL_DATA = globalThis.SCAM_INTEL_DATA;
+if (!INTEL_DATA || !Array.isArray(INTEL_DATA.TOOLS_HUB_PAGES) || !Array.isArray(INTEL_DATA.DOMAIN_CHECK_GUIDES)) {
+  console.error('Failed to load SCAM_INTEL_DATA from public/scam-intel-data.js');
   process.exit(1);
 }
 
@@ -30,7 +44,7 @@ const CATEGORIES = JSON.parse(catMatch[1]);
 
 const BASE_URL = 'https://www.isthisscamorreal.com';
 const OG_IMAGE = `${BASE_URL}/og-image.jpg?v=2`;
-const LAST_MOD = '2026-12-08';
+const LAST_MOD = '2026-12-13';
 
 function escapeAttr(str) {
   return String(str ?? '')
@@ -264,12 +278,13 @@ function renderStaticShell({ title, desc, canonicalUrl, ogType = 'website', json
         <span class="w-9 h-9 rounded-xl bg-vgreen flex items-center justify-center text-white font-black text-lg shadow">✓</span>
         <span class="font-extrabold text-base sm:text-lg tracking-tight">IsThisScamOrReal<span class="text-vgreen">.com</span></span>
       </a>
-      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-5 text-xs font-bold text-white/85">
+      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-4 text-xs font-bold text-white/85">
         <a href="/" class="hover:text-vgreen transition">⚡ Free Scanner</a>
-        <a href="/scam-database" class="hover:text-vgreen transition">📚 World Scampedia (303+)</a>
-        <a href="/free-tools" class="hover:text-vgreen transition">🛠️ 8 Free Tools</a>
-        <a href="/how-to-check-scam" class="hover:text-vgreen transition">📖 How to Check</a>
-        <a href="/blog" class="hover:text-vgreen transition">📰 Safety Guides</a>
+        <a href="/tools/website-legitimacy-checker" class="hover:text-vgreen transition">🌐 Site Checker</a>
+        <a href="/tools/app-legitimacy-checker" class="hover:text-vgreen transition">📱 App Checker</a>
+        <a href="/scam-alerts" class="hover:text-vgreen transition">🚨 Scam Alerts</a>
+        <a href="/scam-database" class="hover:text-vgreen transition">📚 Scampedia (303+)</a>
+        <a href="/report-scam" class="hover:text-vgreen transition">📢 Report Scam</a>
       </nav>
       <div class="flex items-center gap-2">
         <button type="button" onclick="toggleTheme()" aria-label="Toggle dark mode" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm transition">🌓</button>
@@ -286,18 +301,27 @@ function renderStaticShell({ title, desc, canonicalUrl, ogType = 'website', json
     <div class="max-w-6xl mx-auto px-4 py-10 grid sm:grid-cols-2 md:grid-cols-4 gap-8 text-xs">
       <div class="space-y-2.5">
         <a href="/" class="font-extrabold text-base text-white block">IsThisScamOrReal<span class="text-vgreen">.com</span></a>
-        <p class="text-white/65 leading-relaxed">Free, 100% client-side scam checker &amp; World Scampedia covering 303+ verified SMS, WhatsApp, phone, email, and crypto scams.</p>
+        <p class="text-white/65 leading-relaxed">Free, 100% client-side scam checker &amp; World Scampedia covering 303+ verified SMS, WhatsApp, phone, email, domain, and crypto scams.</p>
       </div>
       <div>
         <h3 class="font-extrabold text-white uppercase tracking-wider mb-2.5">Free Verification Tools</h3>
         <ul class="space-y-1.5">
-          ${FREE_TOOLS.map(t => `<li><a href="${t.href}" class="hover:text-vgreen transition">${t.icon} ${escapeHtml(t.label)}</a></li>`).join('')}
+          <li><a href="/tools/website-legitimacy-checker" class="hover:text-vgreen transition">🌐 Website Legitimacy Checker</a></li>
+          <li><a href="/tools/phishing-email-sms-checker" class="hover:text-vgreen transition">📧 Phishing Email &amp; SMS Checker</a></li>
+          <li><a href="/tools/app-legitimacy-checker" class="hover:text-vgreen transition">📱 App Legitimacy Checker</a></li>
+          <li><a href="/tools/crypto-investment-scam-checker" class="hover:text-vgreen transition">🪙 Crypto &amp; Task-Scam Checker</a></li>
+          ${FREE_TOOLS.slice(0, 4).map(t => `<li><a href="${t.href}" class="hover:text-vgreen transition">${t.icon} ${escapeHtml(t.label)}</a></li>`).join('')}
         </ul>
       </div>
       <div>
-        <h3 class="font-extrabold text-white uppercase tracking-wider mb-2.5">Top Scam Categories</h3>
+        <h3 class="font-extrabold text-white uppercase tracking-wider mb-2.5">Popular Domain Checks</h3>
         <ul class="space-y-1.5">
-          ${CATEGORIES.slice(0, 6).map(c => `<li><a href="/category/${escapeAttr(c.slug)}" class="hover:text-vgreen transition">${escapeHtml(c.icon)} ${escapeHtml(c.name)}</a></li>`).join('')}
+          <li><a href="/check/public-govdelivery-com" class="hover:text-vgreen transition">🏛️ Is public.govdelivery.com Legit?</a></li>
+          <li><a href="/check/erstatement-com" class="hover:text-vgreen transition">🏦 Is erstatement.com Fake?</a></li>
+          <li><a href="/check/receivecodes-com" class="hover:text-vgreen transition">📱 Is receivecodes.com Safe?</a></li>
+          <li><a href="/check/mycheckfree-com" class="hover:text-vgreen transition">💳 Is mycheckfree.com Legit?</a></li>
+          <li><a href="/scam-alerts" class="hover:text-vgreen transition">🚨 Global Scam Alerts</a></li>
+          <li><a href="/report-scam" class="hover:text-vgreen transition">📢 Report a Scam Portals</a></li>
         </ul>
       </div>
       <div>
@@ -313,6 +337,7 @@ function renderStaticShell({ title, desc, canonicalUrl, ogType = 'website', json
     </div>
   </footer>
 
+  <script src="/scam-intel-data.js"></script>
   <script>
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
@@ -1017,6 +1042,731 @@ for (const scam of SCAMS_DB) {
   fs.writeFileSync(path.join(scamDir, `${scam.slug}.html`), html, 'utf-8');
 }
 
+// ---------------------------------------------------------------------------
+// 5. Helper: Shared Interactive Client-Side Analyzer Script + Readable Route Labels
+// ---------------------------------------------------------------------------
+function buildInteractiveAnalyzerScript(modeValue, sampleText) {
+  return `
+    const ANALYZER_MODE = ${JSON.stringify(modeValue || 'general')};
+    const SAMPLE_INPUT_VAL = ${JSON.stringify(sampleText || '')};
+
+    function escapeClientHtml(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function loadSampleInput() {
+      const el = document.getElementById('intelInput');
+      if (el && SAMPLE_INPUT_VAL) {
+        el.value = SAMPLE_INPUT_VAL;
+        runLocalIntelCheck();
+      }
+    }
+
+    function runLocalIntelCheck() {
+      const el = document.getElementById('intelInput');
+      const out = document.getElementById('intelOutput');
+      if (!el || !out) return;
+      const val = el.value.trim();
+      if (!val) {
+        out.classList.remove('hidden');
+        out.innerHTML = '<div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm font-bold text-amber-900 dark:text-amber-200">Please enter a URL, domain, email sender, SMS text, or app name first.</div>';
+        return;
+      }
+      if (typeof window.analyzeScamInput !== 'function') return;
+      const res = window.analyzeScamInput(val, ANALYZER_MODE);
+      let boxClasses = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-100';
+      let badgeClasses = 'bg-vgreen text-white';
+      let badgeLabel = '✅ ' + res.verdict + ' (Score ' + res.score + '/100)';
+      if (res.score >= 70) {
+        boxClasses = 'bg-red-50 dark:bg-red-950/35 border-red-200 dark:border-red-800 text-red-950 dark:text-red-100';
+        badgeClasses = 'bg-red-600 text-white';
+        badgeLabel = '🚨 ' + res.verdict + ' (Risk ' + res.score + '/100)';
+      } else if (res.score >= 40) {
+        boxClasses = 'bg-amber-50 dark:bg-amber-950/35 border-amber-200 dark:border-amber-800 text-amber-950 dark:text-amber-100';
+        badgeClasses = 'bg-amber-600 text-white';
+        badgeLabel = '⚠️ ' + res.verdict + ' (Caution ' + res.score + '/100)';
+      }
+
+      const flagsHtml = res.flags && res.flags.length
+        ? '<ul class="space-y-2 mt-3">' + res.flags.map(f => '<li class="text-xs sm:text-sm bg-white/80 dark:bg-black/30 p-3 rounded-xl border border-black/5 dark:border-white/10"><b class="block">' + escapeClientHtml(f.title) + '</b><span class="opacity-85">' + escapeClientHtml(f.desc) + '</span></li>').join('') + '</ul>'
+        : '<p class="text-xs sm:text-sm mt-2 opacity-85">No automated phishing or malware patterns flagged. Always verify sensitive financial actions via your official bookmarked homepage.</p>';
+
+      const guideCta = res.guideSlug
+        ? '<div class="mt-3 pt-3 border-t border-black/10 dark:border-white/10"><a href="/check/' + encodeURIComponent(res.guideSlug) + '" class="inline-flex items-center gap-1.5 text-xs font-extrabold underline hover:text-vgreen">Read Complete Domain Verification Guide →</a></div>'
+        : '';
+
+      out.classList.remove('hidden');
+      out.innerHTML = '<div class="p-5 rounded-2xl border ' + boxClasses + ' space-y-2">'
+        + '<div class="flex flex-wrap items-center justify-between gap-2">'
+        + '<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold ' + badgeClasses + '">' + escapeClientHtml(badgeLabel) + '</span>'
+        + '<span class="text-[11px] font-bold opacity-75">100% Client-Side Check • Zero Data Stored</span>'
+        + '</div>'
+        + '<p class="text-sm font-semibold leading-relaxed pt-1">' + escapeClientHtml(res.summary) + '</p>'
+        + flagsHtml
+        + guideCta
+        + '</div>';
+    }
+  `;
+}
+
+const ROUTE_LABEL_MAP = {
+  '/scam-alerts': '🚨 Global Scam Alerts & Tracking Portals',
+  '/report-scam': '📢 Report a Scam & Official Cybercrime Portals',
+  '/tools/website-legitimacy-checker': '🌐 Free Website Legitimacy Checker',
+  '/tools/phishing-email-sms-checker': '📧 Free Phishing Email & SMS Detector',
+  '/tools/app-legitimacy-checker': '📱 Free App Legitimacy Checker',
+  '/tools/crypto-investment-scam-checker': '🪙 Crypto & Task-Scam Website Checker',
+  '/category/job-employment': '💼 All Job & Employment Scams',
+  '/category/investment-crypto': '🪙 All Investment & Crypto Scams',
+  '/category/phishing-message': '🎣 All Phishing & Smishing Scams',
+  '/category/banking-financial': '🏦 All Banking & Financial Scams'
+};
+for (const g of INTEL_DATA.DOMAIN_CHECK_GUIDES) {
+  ROUTE_LABEL_MAP[`/check/${g.slug}`] = `🔍 Check: ${g.entityName}`;
+}
+
+function getReadableRouteLabel(href) {
+  if (ROUTE_LABEL_MAP[href]) return ROUTE_LABEL_MAP[href];
+  return href.replace(/^\//, '').replace(/[-/]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+
+// ---------------------------------------------------------------------------
+// 6. Pre-render 4 Core Tool Pages (dist/tools/<slug>.html)
+// ---------------------------------------------------------------------------
+const toolsDir = path.join(distDir, 'tools');
+fs.mkdirSync(toolsDir, { recursive: true });
+
+for (const tool of INTEL_DATA.TOOLS_HUB_PAGES) {
+  const canonicalUrl = `${BASE_URL}/tools/${tool.slug}`;
+  const jsonLdGraph = [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Free Tools', item: `${BASE_URL}/free-tools` },
+        { '@type': 'ListItem', position: 3, name: tool.h1, item: canonicalUrl }
+      ]
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: tool.h1,
+      applicationCategory: 'SecurityApplication',
+      operatingSystem: 'All',
+      url: canonicalUrl,
+      description: tool.metaDesc,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD'
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'IsThisScamOrReal.com',
+        url: `${BASE_URL}/`
+      }
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: tool.faqs.map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    }
+  ];
+
+  const mainContentHtml = `
+    <article class="bg-white dark:bg-[#0E1E38] rounded-[24px] p-6 sm:p-10 card3d border border-slate-100 dark:border-white/10 space-y-8">
+      <nav aria-label="Breadcrumb" class="text-xs font-bold text-slate-400 flex flex-wrap items-center gap-1.5">
+        <a href="/" class="hover:text-vgreen">Home</a>
+        <span>›</span>
+        <a href="/free-tools" class="hover:text-vgreen">Free Verification Tools</a>
+        <span>›</span>
+        <span class="text-navy dark:text-emerald-400">${escapeHtml(tool.h1)}</span>
+      </nav>
+
+      <header class="border-b border-slate-100 dark:border-white/10 pb-6 space-y-3">
+        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-widest text-vgreen uppercase bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-full border border-emerald-200 dark:border-emerald-800">${escapeHtml(tool.badge)}</span>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-navy dark:text-white leading-tight">${escapeHtml(tool.h1)}</h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">${escapeHtml(tool.metaDesc)}</p>
+      </header>
+
+      <!-- Above-the-Fold Verdict & Safety Checklist Summary Box -->
+      <section aria-labelledby="tool-checklist-heading" class="p-5 sm:p-6 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/40 space-y-3">
+        <h2 id="tool-checklist-heading" class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300 flex items-center gap-2">
+          <span>✅</span> <span>Safety &amp; Verification Checklist Summary</span>
+        </h2>
+        <ul class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium">
+          ${tool.verdictSummary.map(item => `
+            <li class="flex items-start gap-2 bg-white/80 dark:bg-black/25 p-3 rounded-xl border border-emerald-200/70 dark:border-emerald-900/30">
+              <span class="text-vgreen font-extrabold shrink-0">✓</span>
+              <span>${escapeHtml(item)}</span>
+            </li>
+          `).join('')}
+        </ul>
+      </section>
+
+      <!-- Interactive 100% Client-Side Analyzer Box -->
+      <section aria-labelledby="tool-analyzer-heading" class="p-5 sm:p-7 rounded-2xl bg-[#0A1931] text-white border border-white/10 space-y-4 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="tool-analyzer-heading" class="text-base sm:text-xl font-extrabold text-emerald-300">⚡ Interactive Instant Checker (Zero Data Sent to Servers)</h2>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/10 text-emerald-200">Runs 100% in Your Browser</span>
+        </div>
+        <label for="intelInput" class="block text-xs sm:text-sm font-bold text-white/90">${escapeHtml(tool.inputLabel)}</label>
+        <textarea id="intelInput" rows="3" placeholder="${escapeAttr(tool.inputPlaceholder)}" class="w-full rounded-xl p-3.5 text-sm text-navy bg-white focus:outline-none focus:ring-2 focus:ring-vgreen"></textarea>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="runLocalIntelCheck()" class="bg-vgreen hover:bg-vgreenDark text-white font-extrabold text-xs sm:text-sm px-6 py-3 rounded-full transition shadow">⚡ Run Instant Check</button>
+          <button type="button" onclick="loadSampleInput()" class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-full transition">🧪 Load Sample Scam Test</button>
+        </div>
+        <div id="intelOutput" class="hidden pt-1"></div>
+      </section>
+
+      <!-- Educational Guidance -->
+      <section class="grid md:grid-cols-2 gap-5">
+        ${tool.educationalSections.map(sec => `
+          <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 space-y-2.5">
+            <h2 class="text-base sm:text-lg font-extrabold text-navy dark:text-white">${escapeHtml(sec.heading)}</h2>
+            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(sec.body)}</p>
+          </div>
+        `).join('')}
+      </section>
+
+      <!-- 4 Visible FAQs matching FAQPage Schema -->
+      <section aria-labelledby="faq-heading" class="space-y-4">
+        <h2 id="faq-heading" class="text-lg sm:text-xl font-extrabold text-navy dark:text-white">❓ Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          ${tool.faqs.map(f => `
+            <details class="group p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10" open>
+              <summary class="font-extrabold text-sm sm:text-base text-navy dark:text-white cursor-pointer list-none flex items-center justify-between gap-2">
+                <span>${escapeHtml(f.q)}</span>
+                <span class="text-vgreen font-black text-lg">+</span>
+              </summary>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">${escapeHtml(f.a)}</p>
+            </details>
+          `).join('')}
+        </div>
+      </section>
+
+      <!-- 6 Internal Links to Related Checks & Tools -->
+      <section aria-labelledby="related-tools-heading" class="pt-5 border-t border-slate-100 dark:border-white/10 space-y-3">
+        <h2 id="related-tools-heading" class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Related Domain Checks &amp; Safety Tools</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+          ${tool.relatedLinks.map(link => `
+            <a href="${escapeAttr(link.href)}" class="p-3.5 rounded-xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 hover:border-vgreen font-bold text-navy dark:text-white transition flex items-center justify-between">
+              <span>${escapeHtml(link.label)}</span>
+              <span class="text-vgreen">→</span>
+            </a>
+          `).join('')}
+        </div>
+      </section>
+    </article>
+  `;
+
+  const html = renderStaticShell({
+    title: tool.title,
+    desc: tool.metaDesc,
+    canonicalUrl,
+    jsonLdGraph,
+    mainContentHtml,
+    extraScripts: buildInteractiveAnalyzerScript(tool.mode, tool.sampleTest)
+  });
+
+  fs.writeFileSync(path.join(toolsDir, `${tool.slug}.html`), html, 'utf-8');
+}
+
+// ---------------------------------------------------------------------------
+// 7. Pre-render 20 High-Search Sender & Domain Legitimacy Guides (dist/check/<slug>.html)
+// ---------------------------------------------------------------------------
+const checkDir = path.join(distDir, 'check');
+fs.mkdirSync(checkDir, { recursive: true });
+
+for (const guide of INTEL_DATA.DOMAIN_CHECK_GUIDES) {
+  const canonicalUrl = `${BASE_URL}/check/${guide.slug}`;
+  const isOfficial = guide.verdictClass === 'emerald';
+  const isCaution = guide.verdictClass === 'amber';
+
+  const summaryBg = isOfficial
+    ? 'bg-emerald-50/90 dark:bg-emerald-950/25 border-emerald-200 dark:border-emerald-900/40'
+    : isCaution
+      ? 'bg-amber-50/90 dark:bg-amber-950/25 border-amber-200 dark:border-amber-900/40'
+      : 'bg-red-50/90 dark:bg-red-950/25 border-red-200 dark:border-red-900/40';
+
+  const badgeBg = isOfficial
+    ? 'bg-vgreen text-white'
+    : isCaution
+      ? 'bg-amber-600 text-white'
+      : 'bg-red-600 text-white';
+
+  const jsonLdGraph = [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Website & Domain Checker', item: `${BASE_URL}/tools/website-legitimacy-checker` },
+        { '@type': 'ListItem', position: 3, name: guide.entityName, item: canonicalUrl }
+      ]
+    },
+    {
+      '@type': 'Article',
+      headline: guide.h1,
+      description: guide.metaDesc,
+      image: OG_IMAGE,
+      author: { '@type': 'Organization', name: 'IsThisScamOrReal Security Research Desk', url: `${BASE_URL}/about` },
+      publisher: { '@type': 'Organization', name: 'IsThisScamOrReal.com', url: `${BASE_URL}/`, logo: { '@type': 'ImageObject', url: OG_IMAGE } },
+      datePublished: '2026-02-01',
+      dateModified: LAST_MOD,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl }
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: `${guide.entityName} Instant Verification Tool`,
+      applicationCategory: 'SecurityApplication',
+      operatingSystem: 'All',
+      url: canonicalUrl,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: guide.faqs.map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    }
+  ];
+
+  const mainContentHtml = `
+    <article class="bg-white dark:bg-[#0E1E38] rounded-[24px] p-6 sm:p-10 card3d border border-slate-100 dark:border-white/10 space-y-8">
+      <nav aria-label="Breadcrumb" class="text-xs font-bold text-slate-400 flex flex-wrap items-center gap-1.5">
+        <a href="/" class="hover:text-vgreen">Home</a>
+        <span>›</span>
+        <a href="/tools/website-legitimacy-checker" class="hover:text-vgreen">Legitimacy Checker</a>
+        <span>›</span>
+        <span class="text-navy dark:text-emerald-400">${escapeHtml(guide.entityName)}</span>
+      </nav>
+
+      <header class="border-b border-slate-100 dark:border-white/10 pb-6 space-y-3">
+        <div class="flex flex-wrap items-center gap-2 text-[11px] font-extrabold">
+          <span class="px-3 py-1 rounded-full ${badgeBg}">${escapeHtml(guide.verdictBadge)}</span>
+          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200">Verified Official Domain(s): ${escapeHtml(guide.officialDomains.join(', '))}</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-navy dark:text-white leading-tight">${escapeHtml(guide.h1)}</h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">${escapeHtml(guide.metaDesc)}</p>
+      </header>
+
+      <!-- Above-the-Fold Verdict & Safety Checklist Summary Box -->
+      <section aria-labelledby="verdict-summary-heading" class="p-5 sm:p-6 rounded-2xl border ${summaryBg} space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="verdict-summary-heading" class="text-base sm:text-xl font-extrabold text-navy dark:text-white">🛡️ Quick Verdict &amp; Safety Checklist</h2>
+          <span class="text-[11px] font-bold text-slate-500 dark:text-slate-300">Updated: ${LAST_MOD}</span>
+        </div>
+        <p class="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">${escapeHtml(guide.verdictSummary)}</p>
+        <ul class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+          ${guide.checklist.map(item => `
+            <li class="flex items-start gap-2 bg-white/80 dark:bg-black/25 p-3 rounded-xl border border-black/5 dark:border-white/10">
+              <span class="text-vgreen font-extrabold shrink-0">✓</span>
+              <span>${escapeHtml(item)}</span>
+            </li>
+          `).join('')}
+        </ul>
+      </section>
+
+      <!-- Embedded Live Verifier for This Sender / URL -->
+      <section aria-labelledby="live-verifier-heading" class="p-5 sm:p-6 rounded-2xl bg-[#0A1931] text-white border border-white/10 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="live-verifier-heading" class="text-base sm:text-lg font-extrabold text-emerald-300">⚡ Test Your Exact Link, Email Sender, or SMS Message</h2>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/10 text-emerald-200">Client-Side Analyzer</span>
+        </div>
+        <textarea id="intelInput" rows="3" class="w-full rounded-xl p-3.5 text-sm text-navy bg-white focus:outline-none focus:ring-2 focus:ring-vgreen">${escapeHtml(guide.sampleToTest)}</textarea>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="runLocalIntelCheck()" class="bg-vgreen hover:bg-vgreenDark text-white font-extrabold text-xs sm:text-sm px-6 py-2.5 rounded-full transition shadow">⚡ Analyze Domain / Message Now</button>
+          <button type="button" onclick="document.getElementById('intelInput').value=''; document.getElementById('intelOutput').classList.add('hidden');" class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-4 py-2.5 rounded-full transition">Clear &amp; Paste Yours</button>
+        </div>
+        <div id="intelOutput" class="hidden"></div>
+      </section>
+
+      <!-- How to Verify vs Red Flags -->
+      <div class="grid md:grid-cols-2 gap-5">
+        <section class="p-5 sm:p-6 rounded-2xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 space-y-2.5">
+          <h2 class="text-base sm:text-lg font-extrabold text-navy dark:text-white">🔎 How to Verify Genuine vs. Spoofed Messages</h2>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(guide.howToVerify)}</p>
+        </section>
+        <section class="p-5 sm:p-6 rounded-2xl bg-amber-50/75 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 space-y-2.5">
+          <h2 class="text-base sm:text-lg font-extrabold text-amber-900 dark:text-amber-300">⚠️ Common Impersonation Red Flags</h2>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+            ${guide.redFlags.map(r => `<li class="flex items-start gap-2"><span class="text-amber-600 shrink-0 font-bold">⚠️</span><span>${escapeHtml(r)}</span></li>`).join('')}
+          </ul>
+        </section>
+      </div>
+
+      <!-- What to Do Safely -->
+      <section class="p-5 sm:p-6 rounded-2xl bg-emerald-50/75 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/40 space-y-3">
+        <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">🛡️ Safe Action Steps If You Received This Notice</h2>
+        <ol class="space-y-2 text-sm text-slate-800 dark:text-slate-200 list-decimal list-inside">
+          ${guide.whatToDo.map(step => `<li class="leading-relaxed">${escapeHtml(step)}</li>`).join('')}
+        </ol>
+      </section>
+
+      <!-- 4 Visible FAQs -->
+      <section aria-labelledby="guide-faq-heading" class="space-y-4">
+        <h2 id="guide-faq-heading" class="text-lg sm:text-xl font-extrabold text-navy dark:text-white">❓ Frequently Asked Questions About ${escapeHtml(guide.entityName)}</h2>
+        <div class="space-y-3">
+          ${guide.faqs.map(f => `
+            <details class="group p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10" open>
+              <summary class="font-extrabold text-sm sm:text-base text-navy dark:text-white cursor-pointer list-none flex items-center justify-between gap-2">
+                <span>${escapeHtml(f.q)}</span>
+                <span class="text-vgreen font-black text-lg">+</span>
+              </summary>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">${escapeHtml(f.a)}</p>
+            </details>
+          `).join('')}
+        </div>
+      </section>
+
+      <!-- 6 Internal Links to Related Checks & Tools -->
+      <section aria-labelledby="guide-related-heading" class="pt-5 border-t border-slate-100 dark:border-white/10 space-y-3">
+        <h2 id="guide-related-heading" class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Related Domain Verifications &amp; Free Scam Tools</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+          ${guide.relatedSlugs.map(relHref => `
+            <a href="${escapeAttr(relHref)}" class="p-3.5 rounded-xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 hover:border-vgreen font-bold text-navy dark:text-white transition flex items-center justify-between">
+              <span>${escapeHtml(getReadableRouteLabel(relHref))}</span>
+              <span class="text-vgreen">→</span>
+            </a>
+          `).join('')}
+        </div>
+      </section>
+    </article>
+  `;
+
+  const html = renderStaticShell({
+    title: guide.title,
+    desc: guide.metaDesc,
+    canonicalUrl,
+    ogType: 'article',
+    jsonLdGraph,
+    mainContentHtml,
+    extraScripts: buildInteractiveAnalyzerScript('link', guide.sampleToTest)
+  });
+
+  fs.writeFileSync(path.join(checkDir, `${guide.slug}.html`), html, 'utf-8');
+}
+
+// ---------------------------------------------------------------------------
+// 8. Pre-render /scam-alerts.html (Global Scam Alerts & Country Trend Portals)
+// ---------------------------------------------------------------------------
+{
+  const canonicalUrl = `${BASE_URL}/scam-alerts`;
+  const title = 'How to Check If Scams Are Rising in Your Country (2026 Global Alerts Directory) | IsThisScamOrReal.com';
+  const desc = 'Check official government fraud trackers, trending cybercrime alerts, and real-time scam statistics across the US (FTC/IC3), India (1930/Chakshu), UK (Action Fraud), Canada (CAFC), Australia (Scamwatch), and EU.';
+
+  const alertsFaqs = [
+    {
+      q: 'How can I check if scams are rising in my country right now?',
+      a: 'Use official national consumer-protection radars: FTC Consumer Sentinel & FBI IC3 in the USA, ACCC Scamwatch in Australia, National Cybercrime Portal / Chakshu in India, Action Fraud & NCSC in the UK, and the Canadian Anti-Fraud Centre (CAFC) in Canada. You can also browse our localized Country Hubs for active SMS, call, and crypto lures.'
+    },
+    {
+      q: 'What are the fastest-rising global scams in 2026?',
+      a: 'Toll road smishing texts, prepaid Telegram/WhatsApp merchant task scams, Digital Arrest impersonation video calls, AI voice-cloning family emergency scams, and fake courier customs links lead global cybercrime complaint volumes.'
+    },
+    {
+      q: 'How can I verify whether a trending scam alert link or email sender is real?',
+      a: 'Never click links inside urgent alerts. Copy the sender domain or URL into our 100% client-side Website Legitimacy Checker to inspect root domains, lookalike typosquatting, and disposable TLDs safely.'
+    },
+    {
+      q: 'Does reporting a scam actually help stop other victims?',
+      a: 'Yes. National fraud agencies use reported phone numbers, UPI IDs, mule bank accounts, and phishing domains to issue rapid telecom blocks, freeze stolen funds during the Golden Hour, and publish public warnings.'
+    }
+  ];
+
+  const jsonLdGraph = [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Global Scam Alerts Directory', item: canonicalUrl }
+      ]
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Global Scam Trend & Portal Finder',
+      applicationCategory: 'SecurityApplication',
+      operatingSystem: 'All',
+      url: canonicalUrl,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: alertsFaqs.map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    }
+  ];
+
+  const latestTopScams = SCAMS_DB.filter(s => s.isLatest || String(s.year) === '2026').slice(0, 9);
+
+  const mainContentHtml = `
+    <article class="bg-white dark:bg-[#0E1E38] rounded-[24px] p-6 sm:p-10 card3d border border-slate-100 dark:border-white/10 space-y-8">
+      <nav aria-label="Breadcrumb" class="text-xs font-bold text-slate-400 flex flex-wrap items-center gap-1.5">
+        <a href="/" class="hover:text-vgreen">Home</a>
+        <span>›</span>
+        <span class="text-navy dark:text-emerald-400">Global Scam Alerts &amp; National Fraud Trackers</span>
+      </nav>
+
+      <header class="border-b border-slate-100 dark:border-white/10 pb-6 space-y-3">
+        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-widest text-vgreen uppercase bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-full border border-emerald-200 dark:border-emerald-800">🚨 OFFICIAL GLOBAL RADAR • UPDATED ${LAST_MOD}</span>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-navy dark:text-white leading-tight">How to Check If Scams Are Rising in Your Country (2026 Global Alerts)</h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">${escapeHtml(desc)}</p>
+      </header>
+
+      <!-- Above-the-fold Verdict & Checklist Box -->
+      <section class="p-5 sm:p-6 rounded-2xl bg-emerald-50/85 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-900/40 space-y-3">
+        <h2 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300">✅ How to Track Local Fraud Waves &amp; Stay Ahead of Scammers</h2>
+        <ul class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium">
+          <li class="bg-white/80 dark:bg-black/25 p-3 rounded-xl border border-emerald-200/70 dark:border-emerald-900/30">🏛️ Check official monthly/weekly alerts from your country’s official agency below (FTC, I4C, NCSC, CAFC, Scamwatch).</li>
+          <li class="bg-white/80 dark:bg-black/25 p-3 rounded-xl border border-emerald-200/70 dark:border-emerald-900/30">🔍 Paste any suspicious URL, domain, or SMS into our Instant Verifier before clicking or replying.</li>
+          <li class="bg-white/80 dark:bg-black/25 p-3 rounded-xl border border-emerald-200/70 dark:border-emerald-900/30">📲 Forward spam texts to 7726 (US/UK/CA/AU) or report headers on Chakshu (India) to cut scammer reach.</li>
+          <li class="bg-white/80 dark:bg-black/25 p-3 rounded-xl border border-emerald-200/70 dark:border-emerald-900/30">⚡ Browse localized threat breakdowns across our 8 dedicated Country Hubs and 303+ World Scampedia guides.</li>
+        </ul>
+      </section>
+
+      <!-- Interactive Quick Checker -->
+      <section class="p-5 sm:p-6 rounded-2xl bg-[#0A1931] text-white border border-white/10 space-y-4">
+        <h2 class="text-base sm:text-lg font-extrabold text-emerald-300">⚡ Instant Scam Link, SMS or Domain Checker</h2>
+        <textarea id="intelInput" rows="2" placeholder="Paste any trending alert link, sender domain, or text message to verify risk..." class="w-full rounded-xl p-3 text-sm text-navy bg-white focus:outline-none focus:ring-2 focus:ring-vgreen"></textarea>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="runLocalIntelCheck()" class="bg-vgreen hover:bg-vgreenDark text-white font-extrabold text-xs px-5 py-2.5 rounded-full transition">⚡ Check Risk Score</button>
+          <button type="button" onclick="loadSampleInput()" class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-5 py-2.5 rounded-full transition">🧪 Test Sample Toll Smishing</button>
+        </div>
+        <div id="intelOutput" class="hidden"></div>
+      </section>
+
+      <!-- Country-Wise Official Portals -->
+      <section aria-labelledby="portals-heading" class="space-y-4">
+        <h2 id="portals-heading" class="text-lg sm:text-xl font-extrabold text-navy dark:text-white">🌍 Official Country-Wise Scam Trend Trackers &amp; Reporting Portals</h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          ${INTEL_DATA.GLOBAL_REPORTING_DIRECTORY.map(region => `
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 space-y-3">
+              <div class="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-white/10 pb-2.5">
+                <h3 class="font-extrabold text-base text-navy dark:text-white">${region.flag} ${escapeHtml(region.country)}</h3>
+                <a href="/country/${escapeAttr(region.slug)}" class="text-xs font-extrabold text-vgreen hover:underline">Local Scam Alerts →</a>
+              </div>
+              <ul class="space-y-2.5 text-xs">
+                ${region.portals.map(p => `
+                  <li class="p-3 rounded-xl bg-white dark:bg-black/30 border border-slate-200 dark:border-white/10">
+                    <a href="${escapeAttr(p.url)}" target="_blank" rel="noopener noreferrer" class="font-extrabold text-navy dark:text-emerald-300 hover:underline block">${escapeHtml(p.name)} ↗</a>
+                    <p class="text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${escapeHtml(p.detail)}</p>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <!-- Active 2026 Trending Scams -->
+      <section class="space-y-4">
+        <h2 class="text-lg sm:text-xl font-extrabold text-navy dark:text-white">🔥 Trending 2026 Scam Waves Documented in World Scampedia</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${latestTopScams.map(s => `
+            <a href="/scam/${escapeAttr(s.slug)}" class="p-4 rounded-2xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 hover:border-vgreen transition flex flex-col justify-between gap-2">
+              <div>
+                <div class="flex items-center justify-between text-[10px] font-extrabold mb-1.5">
+                  <span class="text-slate-500">${escapeHtml(s.country)} • ${escapeHtml(s.year)}</span>
+                  <span class="text-red-600">Risk ${escapeHtml(s.score)}/100</span>
+                </div>
+                <div class="font-extrabold text-xs sm:text-sm text-navy dark:text-white">${escapeHtml(s.icon || '⚠️')} ${escapeHtml(s.name)}</div>
+              </div>
+              <span class="text-[11px] font-bold text-vgreen">Inspect Alert →</span>
+            </a>
+          `).join('')}
+        </div>
+      </section>
+
+      <!-- 4 Visible FAQs -->
+      <section class="space-y-3">
+        <h2 class="text-lg sm:text-xl font-extrabold text-navy dark:text-white">❓ Frequently Asked Questions</h2>
+        ${alertsFaqs.map(f => `
+          <details class="p-4 rounded-2xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10" open>
+            <summary class="font-extrabold text-sm sm:text-base text-navy dark:text-white cursor-pointer">${escapeHtml(f.q)}</summary>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">${escapeHtml(f.a)}</p>
+          </details>
+        `).join('')}
+      </section>
+
+      <!-- 6+ Related Internal Links -->
+      <section class="pt-5 border-t border-slate-100 dark:border-white/10 space-y-3">
+        <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">More Scam Prevention Tools &amp; Guides</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <a href="/report-scam" class="p-3.5 rounded-xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 hover:border-vgreen font-bold text-navy dark:text-white flex justify-between"><span>📢 Report a Scam Worldwide</span><span class="text-vgreen">→</span></a>
+          <a href="/tools/website-legitimacy-checker" class="p-3.5 rounded-xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 hover:border-vgreen font-bold text-navy dark:text-white flex justify-between"><span>🌐 Website Legitimacy Checker</span><span class="text-vgreen">→</span></a>
+          <a href="/tools/phishing-email-sms-checker" class="p-3.5 rounded-xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 hover:border-vgreen font-bold text-navy dark:text-white flex justify-between"><span>📧 Phishing Email &amp; SMS Detector</span><span class="text-vgreen">→</span></a>
+          <a href="/country/usa" class="p-3.5 rounded-xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 hover:border-vgreen font-bold text-navy dark:text-white flex justify-between"><span>🇺🇸 USA Scam Alerts</span><span class="text-vgreen">→</span></a>
+          <a href="/country/india" class="p-3.5 rounded-xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 hover:border-vgreen font-bold text-navy dark:text-white flex justify-between"><span>🇮🇳 India Scam Alerts</span><span class="text-vgreen">→</span></a>
+          <a href="/country/uk" class="p-3.5 rounded-xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 hover:border-vgreen font-bold text-navy dark:text-white flex justify-between"><span>🇬🇧 UK Scam Alerts</span><span class="text-vgreen">→</span></a>
+        </div>
+      </section>
+    </article>
+  `;
+
+  const html = renderStaticShell({
+    title,
+    desc,
+    canonicalUrl,
+    jsonLdGraph,
+    mainContentHtml,
+    extraScripts: buildInteractiveAnalyzerScript('message', 'E-ZPass Reminder: Pay $6.99 unpaid toll balance tonight at https://ezpass-toll-settle.top')
+  });
+
+  fs.writeFileSync(path.join(distDir, 'scam-alerts.html'), html, 'utf-8');
+}
+
+// ---------------------------------------------------------------------------
+// 9. Pre-render /report-scam.html (Emergency Golden Hour & Cybercrime Portals)
+// ---------------------------------------------------------------------------
+{
+  const canonicalUrl = `${BASE_URL}/report-scam`;
+  const title = 'How to Report a Scam Worldwide (Official Cybercrime Portals & Golden Hour Guide) | IsThisScamOrReal.com';
+  const desc = 'Lost money to a scam, phishing link, or fake app? Follow the Golden Hour checklist and find official reporting portals (1930 India, FTC/IC3 USA, Action Fraud UK, CAFC, Scamwatch).';
+
+  const reportFaqs = [
+    {
+      q: 'What is the Golden Hour after getting scammed financially?',
+      a: 'The first 1 to 2 hours after a fraudulent bank, UPI, card, or wire transfer give banks and cybercrime cells the highest chance of freezing stolen money before scammers layer it out through mule accounts or crypto.'
+    },
+    {
+      q: 'How do I report an online scam in India, USA, UK, Canada, or Australia?',
+      a: 'India: Dial 1930 immediately and file at cybercrime.gov.in. USA: Report at ReportFraud.ftc.gov and ic3.gov. UK: Contact Action Fraud (0300 123 2040). Canada: Report to CAFC. Australia: File at Scamwatch.gov.au and Cyber.gov.au.'
+    },
+    {
+      q: 'Should I pay a "cyber recovery specialist" on social media to get stolen crypto or funds back?',
+      a: 'No. Anyone claiming they can hack back stolen cryptocurrency or frozen bank transfers for an upfront fee is running a secondary Recovery Scam. Only banks, card networks, and law enforcement can freeze or recall funds.'
+    },
+    {
+      q: 'What evidence should I collect before calling my bank or police?',
+      a: 'Save transaction IDs/UTR numbers, exact timestamps, scammer phone numbers or handles, URLs, wallet addresses, and full screenshots of chats without deleting the conversation yet.'
+    }
+  ];
+
+  const jsonLdGraph = [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Report a Scam Worldwide', item: canonicalUrl }
+      ]
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Scam Evidence Checklist & URL Verifier',
+      applicationCategory: 'SecurityApplication',
+      operatingSystem: 'All',
+      url: canonicalUrl,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: reportFaqs.map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    }
+  ];
+
+  const mainContentHtml = `
+    <article class="bg-white dark:bg-[#0E1E38] rounded-[24px] p-6 sm:p-10 card3d border border-slate-100 dark:border-white/10 space-y-8">
+      <nav aria-label="Breadcrumb" class="text-xs font-bold text-slate-400 flex flex-wrap items-center gap-1.5">
+        <a href="/" class="hover:text-vgreen">Home</a>
+        <span>›</span>
+        <span class="text-navy dark:text-emerald-400">Report a Scam &amp; Emergency Response</span>
+      </nav>
+
+      <header class="border-b border-slate-100 dark:border-white/10 pb-6 space-y-3">
+        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-widest text-red-600 uppercase bg-red-50 dark:bg-red-950/40 px-3 py-1 rounded-full border border-red-200 dark:border-red-800">📢 EMERGENCY RESPONSE • ACT IN THE GOLDEN HOUR</span>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-navy dark:text-white leading-tight">How to Report a Scam Worldwide &amp; Freeze Compromised Accounts</h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">${escapeHtml(desc)}</p>
+      </header>
+
+      <!-- Above-the-fold Verdict & Emergency Golden Hour Checklist -->
+      <section class="p-5 sm:p-6 rounded-2xl bg-red-50/85 dark:bg-red-950/25 border border-red-200 dark:border-red-900/40 space-y-3">
+        <h2 class="text-base sm:text-xl font-extrabold text-red-900 dark:text-red-300">🚨 Emergency 4-Step Golden Hour Action Checklist</h2>
+        <ol class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium list-decimal list-inside">
+          <li class="bg-white/85 dark:bg-black/25 p-3 rounded-xl border border-red-200/70 dark:border-red-900/30">Call your bank’s 24x7 fraud hotline immediately to freeze your card, UPI, or wire transfer.</li>
+          <li class="bg-white/85 dark:bg-black/25 p-3 rounded-xl border border-red-200/70 dark:border-red-900/30">File with national cybercrime authorities (India: 1930 / cybercrime.gov.in; US: ic3.gov; UK: Action Fraud).</li>
+          <li class="bg-white/85 dark:bg-black/25 p-3 rounded-xl border border-red-200/70 dark:border-red-900/30">Screenshot transaction IDs, URLs, phone numbers, and chat threads—never delete evidence before filing.</li>
+          <li class="bg-white/85 dark:bg-black/25 p-3 rounded-xl border border-red-200/70 dark:border-red-900/30">Disconnect Wi-Fi and uninstall remote-access apps (AnyDesk/TeamViewer) or unknown .apk files right away.</li>
+        </ol>
+      </section>
+
+      <!-- Quick Verify & Inspect URL / Message Tool -->
+      <section class="p-5 sm:p-6 rounded-2xl bg-[#0A1931] text-white border border-white/10 space-y-4">
+        <h2 class="text-base sm:text-lg font-extrabold text-emerald-300">🔍 Inspect the Scammer’s URL, Number, or Message Before Reporting</h2>
+        <textarea id="intelInput" rows="2" placeholder="Paste the scam link, email sender, or message you received to generate red-flag notes..." class="w-full rounded-xl p-3 text-sm text-navy bg-white focus:outline-none focus:ring-2 focus:ring-vgreen"></textarea>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="runLocalIntelCheck()" class="bg-vgreen hover:bg-vgreenDark text-white font-extrabold text-xs px-5 py-2.5 rounded-full transition">⚡ Inspect Evidence Indicators</button>
+          <button type="button" onclick="loadSampleInput()" class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-5 py-2.5 rounded-full transition">🧪 Load Sample Fraud Lure</button>
+        </div>
+        <div id="intelOutput" class="hidden"></div>
+      </section>
+
+      <!-- Official Cybercrime Reporting Portals -->
+      <section class="space-y-4">
+        <h2 class="text-lg sm:text-xl font-extrabold text-navy dark:text-white">🏛️ Official Government Fraud Reporting Portals by Country</h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          ${INTEL_DATA.GLOBAL_REPORTING_DIRECTORY.map(region => `
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 space-y-2.5">
+              <h3 class="font-extrabold text-base text-navy dark:text-white">${region.flag} ${escapeHtml(region.country)}</h3>
+              ${region.portals.map(p => `
+                <div class="p-3 rounded-xl bg-white dark:bg-black/30 border border-slate-200 dark:border-white/10 text-xs">
+                  <a href="${escapeAttr(p.url)}" target="_blank" rel="noopener noreferrer" class="font-extrabold text-vgreen hover:underline block">${escapeHtml(p.name)} ↗</a>
+                  <p class="text-slate-600 dark:text-slate-300 mt-1">${escapeHtml(p.detail)}</p>
+                </div>
+              `).join('')}
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <!-- 4 Visible FAQs -->
+      <section class="space-y-3">
+        <h2 class="text-lg sm:text-xl font-extrabold text-navy dark:text-white">❓ Frequently Asked Questions About Reporting Scams</h2>
+        ${reportFaqs.map(f => `
+          <details class="p-4 rounded-2xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10" open>
+            <summary class="font-extrabold text-sm sm:text-base text-navy dark:text-white cursor-pointer">${escapeHtml(f.q)}</summary>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">${escapeHtml(f.a)}</p>
+          </details>
+        `).join('')}
+      </section>
+
+      <!-- 6+ Related Internal Links -->
+      <section class="pt-5 border-t border-slate-100 dark:border-white/10 space-y-3">
+        <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Related Verification Tools &amp; Alert Guides</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <a href="/scam-alerts" class="p-3.5 rounded-xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 hover:border-vgreen font-bold text-navy dark:text-white flex justify-between"><span>🚨 Global Scam Alerts Directory</span><span class="text-vgreen">→</span></a>
+          <a href="/tools/website-legitimacy-checker" class="p-3.5 rounded-xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 hover:border-vgreen font-bold text-navy dark:text-white flex justify-between"><span>🌐 Website Legitimacy Checker</span><span class="text-vgreen">→</span></a>
+          <a href="/tools/app-legitimacy-checker" class="p-3.5 rounded-xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 hover:border-vgreen font-bold text-navy dark:text-white flex justify-between"><span>📱 App Legitimacy Checker</span><span class="text-vgreen">→</span></a>
+          <a href="/tools/crypto-investment-scam-checker" class="p-3.5 rounded-xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 hover:border-vgreen font-bold text-navy dark:text-white flex justify-between"><span>🪙 Crypto &amp; Task-Scam Checker</span><span class="text-vgreen">→</span></a>
+          <a href="/check/bank-kyc-update-sms" class="p-3.5 rounded-xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 hover:border-vgreen font-bold text-navy dark:text-white flex justify-between"><span>🏦 Bank KYC &amp; APK Scam Guide</span><span class="text-vgreen">→</span></a>
+          <a href="/check/telegram-prepaid-task-scam" class="p-3.5 rounded-xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 hover:border-vgreen font-bold text-navy dark:text-white flex justify-between"><span>💼 Telegram Task Scam Guide</span><span class="text-vgreen">→</span></a>
+        </div>
+      </section>
+    </article>
+  `;
+
+  const html = renderStaticShell({
+    title,
+    desc,
+    canonicalUrl,
+    jsonLdGraph,
+    mainContentHtml,
+    extraScripts: buildInteractiveAnalyzerScript('general', 'Dear customer, install SBI-KYC-Update.apk and share your AnyDesk code to avoid account block.')
+  });
+
+  fs.writeFileSync(path.join(distDir, 'report-scam.html'), html, 'utf-8');
+}
+
 console.log(
-  `Pre-rendered ${routes.length} core routes, ${CATEGORIES.length} category hubs, ${COUNTRIES.length} country hubs, and ${SCAMS_DB.length} scam detail pages in dist/`
+  `Pre-rendered ${routes.length} core routes, ${CATEGORIES.length} category hubs, ${COUNTRIES.length} country hubs, ${SCAMS_DB.length} scam detail pages, ${INTEL_DATA.TOOLS_HUB_PAGES.length} /tools/* hubs, ${INTEL_DATA.DOMAIN_CHECK_GUIDES.length} /check/* guides, /scam-alerts, and /report-scam in dist/`
 );

@@ -24,10 +24,12 @@ print(f"Loaded {len(categories_list)} categories from public/scams-data.js")
 
 # 2. Generate Sitemaps (sitemap-pages.xml, sitemap-scams.xml, sitemap-index.xml, sitemap.xml)
 BASE_URL = "https://www.isthisscamorreal.com"
-TODAY = "2026-12-08"
+TODAY = "2026-12-13"
 
 core_and_tool_pages = [
     ("/", "daily", "1.0"),
+    ("/scam-alerts", "daily", "0.90"),
+    ("/report-scam", "weekly", "0.85"),
     ("/scam-database", "daily", "0.95"),
     ("/how-to-check-scam", "weekly", "0.90"),
     ("/blog", "weekly", "0.90"),
@@ -41,6 +43,36 @@ core_and_tool_pages = [
     ("/about", "monthly", "0.75"),
     ("/privacy-policy", "monthly", "0.60"),
     ("/terms", "monthly", "0.60"),
+]
+
+programmatic_tool_pages = [
+    ("/tools/website-legitimacy-checker", "weekly", "0.90"),
+    ("/tools/phishing-email-sms-checker", "weekly", "0.90"),
+    ("/tools/app-legitimacy-checker", "weekly", "0.90"),
+    ("/tools/crypto-investment-scam-checker", "weekly", "0.90"),
+]
+
+domain_check_guide_pages = [
+    ("/check/public-govdelivery-com", "weekly", "0.85"),
+    ("/check/erstatement-com", "weekly", "0.85"),
+    ("/check/receivecodes-com", "weekly", "0.85"),
+    ("/check/mycheckfree-com", "weekly", "0.85"),
+    ("/check/noreply-docusign", "weekly", "0.85"),
+    ("/check/usps-tracking-sms", "weekly", "0.85"),
+    ("/check/amazon-account-alert", "weekly", "0.85"),
+    ("/check/paypal-service-email", "weekly", "0.85"),
+    ("/check/irs-tax-notice-scam", "weekly", "0.85"),
+    ("/check/whatsapp-job-offer-scam", "weekly", "0.85"),
+    ("/check/telegram-prepaid-task-scam", "weekly", "0.85"),
+    ("/check/fedex-dhl-customs-fee", "weekly", "0.85"),
+    ("/check/apple-id-icloud-suspension", "weekly", "0.85"),
+    ("/check/microsoft-security-alert", "weekly", "0.85"),
+    ("/check/netflix-billing-update", "weekly", "0.85"),
+    ("/check/bank-kyc-update-sms", "weekly", "0.85"),
+    ("/check/geek-squad-mcafee-invoice", "weekly", "0.85"),
+    ("/check/toll-road-unpaid-text", "weekly", "0.85"),
+    ("/check/instagram-verified-copyright-dm", "weekly", "0.85"),
+    ("/check/india-post-tracking-sms", "weekly", "0.85"),
 ]
 
 category_pages = [
@@ -80,7 +112,7 @@ def build_urlset_xml(entries, include_hreflang=False):
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
 
-pages_entries = core_and_tool_pages + category_pages + country_pages
+pages_entries = core_and_tool_pages + programmatic_tool_pages + domain_check_guide_pages + category_pages + country_pages
 scam_entries = []
 seen_slugs = set()
 for s in scams_list:
