@@ -19,6 +19,13 @@
       note: 'Legitimate government email dispatch platform. Verify the Reply-To and destination links end in .gov, .mil, or .gov.uk.'
     },
     {
+      domain: 'cityofalbany.public.govdelivery.com',
+      owner: 'City of Albany (Granicus govDelivery Municipal Portal)',
+      status: 'official',
+      checkSlug: 'cityofalbany-public-govdelivery-com',
+      note: 'Official subscriber bulletin domain for the City of Albany (serving Albany, NY and Albany, CA municipal alerts). Real emails inform residents about city council meetings, local snow emergencies, parking regulations, and community events.'
+    },
+    {
       domain: 'erstatement.com',
       owner: 'Electronic Statement Delivery Domain (Banks & Credit Unions)',
       status: 'official',
@@ -280,9 +287,9 @@
     {
       slug: 'public-govdelivery-com',
       targetQuery: 'public.govdelivery.com legit',
-      title: 'Is public.govdelivery.com Legit or Phishing? Official Government Email Explained | IsThisScamOrReal.com',
-      h1: 'Is public.govdelivery.com Legit or Phishing? Official Government Email Explained',
-      metaDesc: 'Wondering if public.govdelivery.com is legit or a scam? Learn which U.S. & UK government agencies use Granicus govDelivery and how to spot spoofed lookalikes.',
+      title: 'Is public.govdelivery.com Legit or a Scam? (2026 Verdict + Fake Email Warning) | IsThisScamOrReal.com',
+      h1: 'Is public.govdelivery.com Legit or a Scam? (2026 Verdict + Fake Email Warning)',
+      metaDesc: 'VERDICT: LEGIT. public.govdelivery.com is an authentic Granicus government email platform used by the IRS, VA, and CDC. Learn how to verify sender headers and spot fake email warnings.',
       entityName: 'public.govdelivery.com',
       officialDomains: ['public.govdelivery.com', 'govdelivery.com', '*.govdelivery.com'],
       verdictBadge: 'VERIFIED OFFICIAL PLATFORM',
@@ -313,20 +320,64 @@
         { q: 'How do I safely verify a benefit or tax notice sent via govDelivery?', a: 'Close the email and log directly into your official .gov account (such as IRS.gov, SSA.gov, or VA.gov) using a fresh browser tab rather than clicking email login links.' }
       ],
       relatedSlugs: [
+        '/check/cityofalbany-public-govdelivery-com',
         '/check/irs-tax-notice-scam',
         '/check/erstatement-com',
         '/check/mycheckfree-com',
-        '/check/usps-tracking-sms',
         '/tools/phishing-email-sms-checker',
         '/tools/website-legitimacy-checker'
       ]
     },
     {
+      slug: 'cityofalbany-public-govdelivery-com',
+      targetQuery: 'cityofalbany.public.govdelivery.com legit',
+      title: 'Is cityofalbany.public.govdelivery.com Legit or a Scam? (2026 Safety Check & Official City Alerts) | IsThisScamOrReal.com',
+      h1: 'Is cityofalbany.public.govdelivery.com Legit or a Scam? (2026 Safety Check & Official City Alerts)',
+      metaDesc: 'VERDICT: LEGIT. cityofalbany.public.govdelivery.com is an authentic Granicus municipal email domain used by the City of Albany for official city alerts, parking, and council news.',
+      entityName: 'cityofalbany.public.govdelivery.com',
+      officialDomains: ['cityofalbany.public.govdelivery.com', 'public.govdelivery.com', 'albanyny.gov', 'albanyca.org'],
+      verdictBadge: 'VERIFIED OFFICIAL MUNICIPAL DOMAIN',
+      verdictClass: 'emerald',
+      verdictSummary: 'Yes — cityofalbany.public.govdelivery.com is a verified, authentic government communications subdomain hosted on Granicus govDelivery for the City of Albany. Municipal departments use it to distribute official public notices, parking rules, trash schedules, snow emergencies, and city council agendas to subscribed residents.',
+      checklist: [
+        'Official Subdomain Structure: Ends strictly in .public.govdelivery.com (specifically cityofalbany.public.govdelivery.com), which is secured by Granicus for municipal governments.',
+        'Destination Links: Authentic municipal alerts point back to official city portals such as albanyny.gov (Albany, New York) or albanyca.org (Albany, California).',
+        'No Upfront Fines or Gift Card Demands: Official city emails announce civic updates, public hearings, and local advisories — they never demand payments via Zelle, Bitcoin, or gift cards.',
+        'Beware of Spoofed Impersonators: Watch out for deceptive lookalikes like cityofalbany-tax-pay.top or albany-govdelivery-refund.xyz.'
+      ],
+      howToVerify: 'Inspect the sender email address in your mail client: authentic bulletins originate from cityofalbany@public.govdelivery.com or official city subdomains with valid SPF/DKIM verification from Granicus. Hover over links before clicking to confirm they lead to legitimate municipal sites (.gov or .org). When in doubt about city fees or parking citations, visit albanyny.gov or albanyca.org directly.',
+      redFlags: [
+        'Email threatens immediate arrest by police or water shutoff within 2 hours unless you pay through a non-city link.',
+        'Demands payment for overdue parking tickets or property taxes using prepaid gift cards, cryptocurrency, or wire transfer.',
+        'Sender email address hides a free webmail address (such as @gmail.com or @outlook.com) while pretending to be City of Albany.'
+      ],
+      whatToDo: [
+        'If you subscribed to City of Albany notices and links lead to official city websites, the bulletin is authentic and safe to read.',
+        'Never enter payment details or passwords on links received in unexpected threatening emails.',
+        'Manage your email delivery preferences safely at cityofalbany.public.govdelivery.com/subscriber/new or unsubscribe directly via the official footer link.'
+      ],
+      sampleToTest: 'From: cityofalbany@public.govdelivery.com — City of Albany Snow Emergency Parking Regulations and Advisory Notice.',
+      faqs: [
+        { q: 'Is cityofalbany.public.govdelivery.com a real government website?', a: 'Yes. It is an official municipal messaging portal provided by Granicus govDelivery to the City of Albany for delivering authenticated subscriber updates and emergency city alerts.' },
+        { q: 'Which City of Albany uses this email service?', a: 'Both the City of Albany, New York (albanyny.gov) and the City of Albany, California (albanyca.org) utilize Granicus govDelivery to manage public communication and notify residents.' },
+        { q: 'Can a scammer send emails from cityofalbany.public.govdelivery.com?', a: 'Scammers cannot forge authenticated SPF/DKIM emails from the real govDelivery domain, but they can forge the visible display name. Always check the actual sender domain address.' },
+        { q: 'What should I do if an email asks for parking fine payments or tax bills?', a: 'Do not click email payment links. Navigate independently to the city\'s official portal (e.g. albanyny.gov) and pay directly through the city\'s secure treasury department.' }
+      ],
+      relatedSlugs: [
+        '/check/public-govdelivery-com',
+        '/check/irs-tax-notice-scam',
+        '/check/erstatement-com',
+        '/tools/website-legitimacy-checker',
+        '/tools/phishing-email-sms-checker',
+        '/scam-alerts'
+      ]
+    },
+    {
       slug: 'erstatement-com',
       targetQuery: 'erstatement.com fake',
-      title: 'Is erstatement.com Legit or Fake? Electronic Statement Email Safety Guide | IsThisScamOrReal.com',
-      h1: 'Is erstatement.com Legit or Fake? Electronic Statement Email Safety Guide',
-      metaDesc: 'Received an eStatement notification from erstatement.com? Find out if erstatement.com is legit or fake, why credit unions use it, and how to detect statement phishing.',
+      title: 'Is erstatement.com Fake or Legit? Safety Check, Red Flags & Official Verification | IsThisScamOrReal.com',
+      h1: 'Is erstatement.com Fake or Legit? Safety Check, Red Flags & Official Verification',
+      metaDesc: 'VERDICT: LEGIT. erstatement.com is an authentic e-statement notification domain for credit unions. Verify sender headers, avoid statement phishing, and verify safely.',
       entityName: 'erstatement.com',
       officialDomains: ['erstatement.com'],
       verdictBadge: 'LEGITIMATE BANKING NOTICE DOMAIN',

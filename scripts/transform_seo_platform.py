@@ -24,7 +24,7 @@ print(f"Loaded {len(categories_list)} categories from public/scams-data.js")
 
 # 2. Generate Sitemaps (sitemap-pages.xml, sitemap-scams.xml, sitemap-index.xml, sitemap.xml)
 BASE_URL = "https://www.isthisscamorreal.com"
-TODAY = "2026-12-13"
+TODAY = "2026-12-18"
 
 core_and_tool_pages = [
     ("/", "daily", "1.0"),
@@ -54,6 +54,7 @@ programmatic_tool_pages = [
 
 domain_check_guide_pages = [
     ("/check/public-govdelivery-com", "weekly", "0.85"),
+    ("/check/cityofalbany-public-govdelivery-com", "weekly", "0.85"),
     ("/check/erstatement-com", "weekly", "0.85"),
     ("/check/receivecodes-com", "weekly", "0.85"),
     ("/check/mycheckfree-com", "weekly", "0.85"),

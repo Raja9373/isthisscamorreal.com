@@ -8893,7 +8893,97 @@ window.GLOBAL_SCAMS_DATABASE = [
     "kyaKarein": [
       "Insist on walking to the nearest uniformed police officer or municipal station to file an official report",
       "Never hand over cash in on-the-spot street collision disputes",
-      "Firmly state: 'Let us wait for the police to document the incident' \u2014 swindlers will immediately flee"
+      "Firmly state: 'Let us wait for the police to document the incident' — swindlers will immediately flee"
+    ]
+  },
+  {
+    "id": "whatsapp-redelivery-scam-australia",
+    "slug": "whatsapp-redelivery-scam-australia",
+    "icon": "📦",
+    "name": "WhatsApp Australia Post Redelivery Phishing Scam",
+    "year": 2026,
+    "isLatest": true,
+    "country": "Australia",
+    "category": "Message",
+    "categorySlug": "phishing-message",
+    "categoryName": "Phishing / Message / Link",
+    "score": 96,
+    "desc": "Fraudulent WhatsApp and SMS notifications impersonating Australia Post (AusPost) claiming a parcel could not be delivered due to an incorrect street address, directing Australians to enter credit card details on fake postal payment portals.",
+    "sampleMsg": "AusPost Alert: Your package AU982140 could not be delivered due to missing house number. Please update delivery address and pay $2.85 re-delivery fee within 24 hours at https://auspost-redelivery-portal.top",
+    "source": "Scamwatch",
+    "kaiseHotaHai": "1. Victims receive an unsolicited WhatsApp message or SMS from an unverified mobile number claiming an urgent AusPost delivery failure.\n2. The link directs to a cloned Australia Post website with official red logos requesting address details and a small $1.99–$3.50 redelivery fee.\n3. Once credit card credentials and live SMS OTPs are entered, fraudsters immediately drain thousands from the victim's Australian bank account or set up unauthorized Apple/Google Pay wallets.",
+    "redFlags": [
+      "Sent from an unverified mobile number (+61 mobile or foreign VoIP) rather than official AusPost alphanumeric sender headers",
+      "Directs to non-official domains (.top, .xyz, .cfd, or hyphenated auspost-au-track.com instead of auspost.com.au)",
+      "Demands an immediate fee or card payment to release an ordinary parcel",
+      "Manufactures urgent threats that the parcel will be destroyed or returned overseas in 24 hours",
+      "Prompts for debit or credit card CVV and banking one-time verification codes"
+    ],
+    "kyaKarein": [
+      "Track your parcels strictly via the official AusPost app or directly at auspost.com.au",
+      "Never click parcel tracking or re-delivery payment links sent via WhatsApp or random SMS numbers",
+      "If card details were entered, freeze your card instantly in your banking app and notify your bank's fraud team",
+      "Report the scam to Scamwatch Australia at scamwatch.gov.au and forward SMS texts to 7726 (SPAM)"
+    ]
+  },
+  {
+    "id": "whatsapp-sim-swap-scam-australia",
+    "slug": "whatsapp-sim-swap-scam-australia",
+    "icon": "📲",
+    "name": "WhatsApp SIM Swap & Telco Hijack Scam (Australia)",
+    "year": 2026,
+    "isLatest": true,
+    "country": "Australia",
+    "category": "Message",
+    "categorySlug": "phishing-message",
+    "categoryName": "Phishing / Message / Link",
+    "score": 97,
+    "desc": "Scammers impersonate Australian mobile carriers (Telstra, Optus, Vodafone) or WhatsApp security via urgent messages claiming your SIM card is expiring or your account is being migrated, tricking victims into revealing one-time porting codes or transfer approvals.",
+    "sampleMsg": "Telstra/Optus Urgent: Your 4G/5G SIM card service will disconnect tonight due to network upgrade. Reply with the 6-digit verification code sent to your SMS to transfer to eSIM without interruption.",
+    "source": "Scamwatch",
+    "kaiseHotaHai": "1. Cybercriminals gather the target's mobile number and personal details from leaked Australian data breaches.\n2. They contact the victim on WhatsApp or SMS posing as Telstra, Optus, or WhatsApp Technical Support warning of pending disconnection.\n3. The scammer triggers a carrier SIM transfer or WhatsApp registration, then convinces the victim to read out the incoming authentication code, transferring control of their phone number and banking 2FA to the criminals.",
+    "redFlags": [
+      "Unsolicited WhatsApp or SMS warning that your Australian mobile service or SIM is about to expire",
+      "Demands an SMS verification code or porting authorization PIN to 'keep your number active'",
+      "Your phone suddenly loses network reception ('SOS Only') while in a normal service area",
+      "Caller or message creates intense urgency claiming you will lose your phone number within hours",
+      "Requests confirmation of your date of birth, Medicare number, or driver licence details"
+    ],
+    "kyaKarein": [
+      "Never share SMS verification codes or mobile porting PINs with anyone, even if they claim to work for Telstra or Optus",
+      "If your mobile phone unexpectedly loses service, contact your telco immediately from another line to verify whether an unauthorized SIM swap was requested",
+      "Protect your mobile telco account with a strong, unique PIN and multi-factor authentication",
+      "Report unauthorized SIM swaps to your telco, your bank, Scamwatch (scamwatch.gov.au), and IDCARE (idcare.org)"
+    ]
+  },
+  {
+    "id": "whatsapp-instant-loan-scam-australia",
+    "slug": "whatsapp-instant-loan-scam-australia",
+    "icon": "💰",
+    "name": "WhatsApp Fast Approval Loan & Advance Fee Scam (Australia)",
+    "year": 2026,
+    "isLatest": true,
+    "country": "Australia",
+    "category": "Investment",
+    "categorySlug": "banking-financial",
+    "categoryName": "Financial / Banking",
+    "score": 96,
+    "desc": "Unsolicited WhatsApp messages offering pre-approved personal, business, or hardship loans ($5,000 to $50,000 AUD) with low interest and no credit checks, demanding upfront insurance or legal clearance fees before disappearing.",
+    "sampleMsg": "Fast Loans Australia: You are pre-approved for an urgent personal cash loan of $15,000 AUD at 3.5% APR. Zero credit checks, funds disbursed in 30 minutes. Contact our loan officer on WhatsApp to complete transfer.",
+    "source": "Scamwatch",
+    "kaiseHotaHai": "1. Scammers spam Australian mobile numbers with attractive WhatsApp loan pitches promising fast cash regardless of bad credit.\n2. The victim submits an application with copies of their passport, driver licence, and bank details.\n3. The fraudster claims the loan is approved but insists the borrower must first pay an upfront 'origination fee', 'GST deposit', or 'insurance bond' via PayID or cryptocurrency, stealing both the fee and the victim's identity.",
+    "redFlags": [
+      "Unsolicited loan offers sent via WhatsApp or Telegram without any prior application",
+      "Guarantees loan approval regardless of credit score or bankruptcy history",
+      "Demands an upfront fee for 'loan insurance', 'approval certificate', or 'transfer release'",
+      "Lacks an Australian Credit Licence (ACL) from ASIC (Australian Securities and Investments Commission)",
+      "Instructs fees to be sent to individual PayID addresses, gift cards, or crypto wallets"
+    ],
+    "kyaKarein": [
+      "Always check the ASIC Professional Registers (asic.gov.au) to confirm the lender holds a valid Australian Credit Licence",
+      "Never pay upfront fees to receive a loan — legitimate Australian lenders deduct legal fees directly from disbursed funds",
+      "Never send photos of your driver licence, passport, or Medicare card to unknown WhatsApp numbers",
+      "Report predatory and unlicensed loan schemes to Scamwatch and ASIC"
     ]
   }
 ];

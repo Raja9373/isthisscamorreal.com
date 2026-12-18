@@ -44,7 +44,7 @@ const CATEGORIES = JSON.parse(catMatch[1]);
 
 const BASE_URL = 'https://www.isthisscamorreal.com';
 const OG_IMAGE = `${BASE_URL}/og-image.jpg?v=2`;
-const LAST_MOD = '2026-12-13';
+const LAST_MOD = '2026-12-18';
 
 function escapeAttr(str) {
   return String(str ?? '')
@@ -764,10 +764,85 @@ for (const c of COUNTRIES) {
 }
 
 // ---------------------------------------------------------------------------
-// 4. Pre-render ALL 303 Scam Detail Pages (dist/scam/<slug>.html)
+// 4. Pre-render ALL 303+ Scam Detail Pages (dist/scam/<slug>.html)
 // ---------------------------------------------------------------------------
 const scamDir = path.join(distDir, 'scam');
 fs.mkdirSync(scamDir, { recursive: true });
+
+const SCAM_SEO_OVERRIDES = {
+  'the-pigeon-drop-confidence-trick-classic': {
+    title: 'Pigeon Drop Scam Explained: How It Works, Examples & How to Protect Yourself | IsThisScamOrReal.com',
+    h1: 'Pigeon Drop Scam Explained: How It Works, Examples & How to Protect Yourself',
+    desc: 'VERDICT: SCAM. Comprehensive breakdown of the classic Pigeon Drop street confidence trick. Learn how swindlers use found money as bait, spot the collateral trap, and protect your cash.',
+    badge: '🚨 VERDICT: CLASSIC CONFIDENCE TRICK (SCAM)',
+    answer: 'The Pigeon Drop is a 100% fraudulent street confidence scheme. Con artists pretend to find a lost envelope stuffed with cash and trick marks into handing over their own money or jewelry as "good faith collateral" while a fake claim is made, leaving the victim holding an envelope of worthless paper.',
+    steps: [
+      'Never hand over your own money or valuables to strangers as "good faith collateral".',
+      'If someone claims to have found cash on the street, direct them to turn it over to local police.',
+      'Walk away immediately — any scheme involving splitting found money with strangers is an active con.'
+    ]
+  },
+  'netflix-streaming-subscription-suspension-phishing-2025': {
+    title: 'FAKE: Netflix Subscription Suspension SMS/Email Scam (2026 Alert & Examples) | IsThisScamOrReal.com',
+    h1: 'FAKE: Netflix Subscription Suspension SMS/Email Scam (2026 Alert & Examples)',
+    desc: 'VERDICT: FAKE. Netflix subscription suspension emails and payment declined SMS alerts are phishing scams designed to harvest credit cards and passwords. Spot red flags and real examples.',
+    badge: '🚨 VERDICT: FAKE / PHISHING SCAM',
+    answer: 'Emails and SMS texts claiming your Netflix membership is suspended or payment was declined are 100% fake phishing scams. Cybercriminals use lookalike domains (.top/.xyz) to steal credit card numbers, CVVs, and passwords.',
+    steps: [
+      'Do NOT tap links inside unexpected text messages or emails claiming Netflix payment failure.',
+      'Open the official Netflix mobile/TV app or navigate manually to netflix.com to verify your billing status.',
+      'If card numbers were submitted, freeze your card instantly in your banking app and notify your bank fraud desk.'
+    ]
+  },
+  'federal-government-free-grant-award-notification-scam-2025': {
+    title: 'SCAM: Federal Government Free Grant Notification — How to Spot & Report It | IsThisScamOrReal.com',
+    h1: 'SCAM: Federal Government Free Grant Notification — How to Spot & Report It',
+    desc: 'VERDICT: SCAM. Federal government agencies never call or message citizens awarding unsolicited cash grants requiring an upfront processing fee. Learn how to spot fake grant notices and report them.',
+    badge: '🚨 VERDICT: GOVERNMENT IMPERSONATION SCAM',
+    answer: 'Calls, SMS texts, and Facebook messages claiming you have been selected for an $8,500–$15,000 "free federal government grant" requiring a $250 upfront fee are 100% scams. The U.S. government never awards unsolicited personal cash grants.',
+    steps: [
+      'Hang up or delete the message immediately — the US government never awards unsolicited grants over phone or social media.',
+      'Check legitimate government grant opportunities exclusively at grants.gov (never pay fees to receive grants).',
+      'Report fraudulent grant callers and impostor numbers directly to the FTC at ReportFraud.ftc.gov.'
+    ]
+  },
+  'whatsapp-redelivery-scam-australia': {
+    title: 'FAKE: WhatsApp Australia Post Redelivery Scam (2026 AusPost Alert) | IsThisScamOrReal.com',
+    h1: 'FAKE: WhatsApp Australia Post Redelivery Scam (2026 AusPost Alert)',
+    desc: 'VERDICT: FAKE. Fraudulent WhatsApp and SMS alerts claiming an AusPost parcel has an incorrect address are phishing scams designed to steal credit cards. Spot red flags & Scamwatch advice.',
+    badge: '🚨 VERDICT: AUSPOST PARCEL PHISHING (SCAM)',
+    answer: 'WhatsApp messages and SMS alerts claiming an Australia Post package could not be delivered due to an incomplete address are 100% phishing scams. AusPost never contacts recipients on WhatsApp demanding urgent credit card fees.',
+    steps: [
+      'Never click tracking or re-delivery links sent via WhatsApp or unverified mobile numbers.',
+      'Track incoming packages exclusively via the official AusPost app or directly at auspost.com.au.',
+      'Report the scam message to Scamwatch Australia (scamwatch.gov.au) and forward SMS texts to 7726.'
+    ]
+  },
+  'whatsapp-sim-swap-scam-australia': {
+    title: 'SCAM: WhatsApp SIM Swap & Telco Hijack Warning Australia (2026 Alert) | IsThisScamOrReal.com',
+    h1: 'SCAM: WhatsApp SIM Swap & Telco Hijack Warning Australia (2026 Alert)',
+    desc: 'VERDICT: SCAM. Scammers impersonate Telstra, Optus, and Vodafone on WhatsApp claiming SIM expiration to steal mobile porting codes. Learn how to protect your mobile number.',
+    badge: '🚨 VERDICT: SIM SWAP & IDENTITY THEFT SCAM',
+    answer: 'Urgent WhatsApp and SMS messages claiming your Telstra, Optus, or Vodafone SIM card is expiring or migrating are identity theft traps. Scammers trick victims into sharing OTPs to take over their mobile number and drain bank accounts.',
+    steps: [
+      'Never disclose SMS verification codes, porting authorization PINs, or Medicare numbers over WhatsApp or phone.',
+      'If your phone unexpectedly loses service in a normal area, contact your telco immediately from another line.',
+      'Contact your Australian bank fraud team and IDCARE (1800 595 160) if unauthorized SIM swap is suspected.'
+    ]
+  },
+  'whatsapp-instant-loan-scam-australia': {
+    title: 'SCAM: WhatsApp Instant Loan & Fast Cash Offers in Australia (2026 Alert) | IsThisScamOrReal.com',
+    h1: 'SCAM: WhatsApp Instant Loan & Fast Cash Offers in Australia (2026 Alert)',
+    desc: 'VERDICT: SCAM. Unsolicited WhatsApp messages promising pre-approved loans with no credit checks are advance-fee frauds demanding upfront PayID deposits. Inspect ASIC warnings.',
+    badge: '🚨 VERDICT: PREDATORY LOAN ADVANCE-FEE FRAUD',
+    answer: 'Unsolicited WhatsApp loan offers promising $5,000–$50,000 AUD with zero credit checks are advance-fee scams. Fraudsters steal upfront "insurance deposits" and identity documents without ever providing any loan.',
+    steps: [
+      'Check the ASIC Professional Registers at asic.gov.au to confirm if a lender holds a valid Australian Credit Licence.',
+      'Never transfer upfront insurance or clearance fees via PayID, gift cards, or crypto to receive a loan.',
+      'Report illegal unlicensed lenders and fraudulent WhatsApp loan offers to Scamwatch and ASIC.'
+    ]
+  }
+};
 
 for (const scam of SCAMS_DB) {
   const canonicalUrl = `${BASE_URL}/scam/${scam.slug}`;
@@ -777,8 +852,22 @@ for (const scam of SCAMS_DB) {
   const countrySlug = countryToSlug(scam.country);
   const countryObj = COUNTRIES.find(c => c.slug === countrySlug) || COUNTRIES[COUNTRIES.length - 1];
 
-  const title = `${scam.name} (${scam.year}) - Red Flags, Example & How to Report | IsThisScamOrReal.com`;
-  const desc = `${scam.desc} Inspect how ${scam.name} works, red flags checklist, real-world sample text, and official ${scam.country} reporting helplines.`;
+  const override = SCAM_SEO_OVERRIDES[scam.slug];
+  const title = override ? override.title : `${scam.name} (${scam.year}) - Red Flags, Example & How to Report | IsThisScamOrReal.com`;
+  const h1Text = override ? override.h1 : scam.name;
+  const desc = override ? override.desc : `${scam.desc} Inspect how ${scam.name} works, red flags checklist, real-world sample text, and official ${scam.country} reporting helplines.`;
+  const riskLabel = Number(scam.score) >= 85 ? 'CRITICAL RISK' : Number(scam.score) >= 70 ? 'HIGH RISK' : 'MODERATE RISK';
+  const verdictBadgeText = override ? override.badge : `🚨 VERDICT: CONFIRMED SCAM / FRAUD (${riskLabel})`;
+  const instantAnswerText = override
+    ? override.answer
+    : `${scam.name} is a verified, active scam (${riskLabel}) documented in ${scam.country}. ${scam.desc} Legitimate organizations never demand immediate payments, OTPs, or remote software installation via unsolicited messages.`;
+  const verdictSteps = override
+    ? override.steps
+    : [
+        'Do NOT click links, download files, or send money/codes to the sender.',
+        'Verify directly by opening the official company app or typing its verified URL manually.',
+        'If money or credentials were sent, notify your bank fraud desk immediately within the Golden Hour.'
+      ];
 
   const redFlags = Array.isArray(scam.redFlags) && scam.redFlags.length > 0
     ? scam.redFlags
@@ -800,7 +889,6 @@ for (const scam of SCAMS_DB) {
     '1. Scammers send targeted SMS, WhatsApp, email, or phone lures impersonating a trusted organization.\n2. Victims are pressured with fear, urgency, or guaranteed profits to click a fake link or authorize a payment.\n3. Stolen credentials or transferred funds are rapidly routed through mule accounts.';
 
   const relatedScams = getRelatedScams(scam, 6);
-  const riskLabel = Number(scam.score) >= 85 ? 'CRITICAL RISK' : Number(scam.score) >= 70 ? 'HIGH RISK' : 'MODERATE RISK';
   const checkUrl = `/?check=${encodeURIComponent(scam.sampleMsg || scam.name)}`;
   const waShareUrl = `https://wa.me/?text=${encodeURIComponent(
     `🚨 SCAM ALERT: ${scam.name} (Risk ${scam.score}/100)\n\nExample lure:\n"${scam.sampleMsg}"\n\nSee red flags & how to report:\n${canonicalUrl}`
@@ -818,7 +906,7 @@ for (const scam of SCAMS_DB) {
     },
     {
       '@type': 'Article',
-      headline: `${scam.name} (${scam.year}) - Scam Breakdown, Red Flags & Prevention Guide`,
+      headline: h1Text,
       description: desc,
       image: OG_IMAGE,
       author: {
@@ -896,7 +984,7 @@ for (const scam of SCAMS_DB) {
         <div class="flex items-start gap-3.5">
           <span class="text-3xl sm:text-5xl shrink-0 p-3 rounded-2xl bg-slate-50 dark:bg-black/30 border border-slate-200 dark:border-white/10">${escapeHtml(scam.icon || '⚠️')}</span>
           <div>
-            <h1 class="text-2xl sm:text-4xl font-extrabold text-navy dark:text-white leading-tight">${escapeHtml(scam.name)}</h1>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-navy dark:text-white leading-tight">${escapeHtml(h1Text)}</h1>
             <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">${escapeHtml(scam.desc)}</p>
           </div>
         </div>
@@ -911,6 +999,51 @@ for (const scam of SCAMS_DB) {
           </div>
         </div>
       </header>
+
+      <!-- Above-the-Fold Instant Verdict Box -->
+      <section aria-labelledby="instant-verdict-heading" class="p-5 sm:p-6 rounded-2xl bg-red-50/90 dark:bg-red-950/35 border-2 border-red-300 dark:border-red-800/80 space-y-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="instant-verdict-heading" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-600 text-white font-black text-xs sm:text-sm tracking-wider uppercase shadow-sm">
+            ${escapeHtml(verdictBadgeText)}
+          </span>
+          <div class="flex items-center gap-2 text-[11px] font-extrabold text-red-800 dark:text-red-300">
+            <span>Risk Score: ${escapeHtml(scam.score)}/100</span>
+            <span>•</span>
+            <span>${escapeHtml(scam.country)} Alert</span>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+          <strong>Instant Verdict &amp; Answer:</strong> ${escapeHtml(instantAnswerText)}
+        </p>
+
+        <div class="pt-3 border-t border-red-200/80 dark:border-red-900/50">
+          <b class="text-xs uppercase tracking-wider text-red-900 dark:text-red-300 block mb-2.5">⚡ What to Do Right Now (3-Step Checklist):</b>
+          <div class="grid sm:grid-cols-3 gap-2.5 text-xs font-medium text-slate-800 dark:text-slate-200">
+            <div class="bg-white/85 dark:bg-black/30 p-3 rounded-xl border border-red-200/60 dark:border-red-900/30 flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-red-600 text-white font-black text-[11px] flex items-center justify-center shrink-0">1</span>
+              <span>${escapeHtml(verdictSteps[0])}</span>
+            </div>
+            <div class="bg-white/85 dark:bg-black/30 p-3 rounded-xl border border-red-200/60 dark:border-red-900/30 flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-red-600 text-white font-black text-[11px] flex items-center justify-center shrink-0">2</span>
+              <span>${escapeHtml(verdictSteps[1])}</span>
+            </div>
+            <div class="bg-white/85 dark:bg-black/30 p-3 rounded-xl border border-red-200/60 dark:border-red-900/30 flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-red-600 text-white font-black text-[11px] flex items-center justify-center shrink-0">3</span>
+              <span>${escapeHtml(verdictSteps[2])}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center gap-2 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+          <span class="uppercase tracking-wider">Official Fraud Reporting Portals:</span>
+          <a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener noreferrer" class="text-vgreen hover:underline">🇺🇸 ReportFraud.ftc.gov ↗</a>
+          <span>•</span>
+          <a href="https://www.scamwatch.gov.au" target="_blank" rel="noopener noreferrer" class="text-vgreen hover:underline">🇦🇺 Scamwatch.gov.au ↗</a>
+          <span>•</span>
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="text-vgreen hover:underline">🇮🇳 CyberCrime.gov.in ↗</a>
+        </div>
+      </section>
 
       <!-- 1. How the Scam Works -->
       <section aria-labelledby="how-it-works-heading" class="p-5 sm:p-6 rounded-2xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10">
@@ -1119,7 +1252,10 @@ const ROUTE_LABEL_MAP = {
   '/category/job-employment': '💼 All Job & Employment Scams',
   '/category/investment-crypto': '🪙 All Investment & Crypto Scams',
   '/category/phishing-message': '🎣 All Phishing & Smishing Scams',
-  '/category/banking-financial': '🏦 All Banking & Financial Scams'
+  '/category/banking-financial': '🏦 All Banking & Financial Scams',
+  '/scam/whatsapp-redelivery-scam-australia': '🇦🇺 Australia WhatsApp Parcel Redelivery Scam',
+  '/scam/whatsapp-sim-swap-scam-australia': '🇦🇺 Australia WhatsApp SIM Swap Verification Scam',
+  '/scam/whatsapp-instant-loan-scam-australia': '🇦🇺 Australia WhatsApp Fast Loan Scam'
 };
 for (const g of INTEL_DATA.DOMAIN_CHECK_GUIDES) {
   ROUTE_LABEL_MAP[`/check/${g.slug}`] = `🔍 Check: ${g.entityName}`;
@@ -1354,13 +1490,59 @@ for (const guide of INTEL_DATA.DOMAIN_CHECK_GUIDES) {
         <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">${escapeHtml(guide.metaDesc)}</p>
       </header>
 
-      <!-- Above-the-Fold Verdict & Safety Checklist Summary Box -->
-      <section aria-labelledby="verdict-summary-heading" class="p-5 sm:p-6 rounded-2xl border ${summaryBg} space-y-4">
+      <!-- Above-the-Fold Instant Verdict Box -->
+      <section aria-labelledby="verdict-summary-heading" class="p-5 sm:p-6 rounded-2xl border-2 ${summaryBg} space-y-4 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="verdict-summary-heading" class="text-base sm:text-xl font-extrabold text-navy dark:text-white">🛡️ Quick Verdict &amp; Safety Checklist</h2>
-          <span class="text-[11px] font-bold text-slate-500 dark:text-slate-300">Updated: ${LAST_MOD}</span>
+          <span id="verdict-summary-heading" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full ${badgeBg} font-black text-xs sm:text-sm tracking-wider uppercase shadow-sm">
+            ${escapeHtml(guide.verdictBadge)}
+          </span>
+          <div class="flex items-center gap-2 text-[11px] font-bold text-slate-500 dark:text-slate-300">
+            <span>Verified 2026 Audit</span>
+            <span>•</span>
+            <span>Updated: ${LAST_MOD}</span>
+          </div>
         </div>
-        <p class="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">${escapeHtml(guide.verdictSummary)}</p>
+
+        <div class="space-y-1.5">
+          <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+            <strong>Instant 2-Line Verdict:</strong> ${escapeHtml(guide.verdictSummary)}
+          </p>
+        </div>
+
+        <!-- 3-Step "What to do right now" Checklist -->
+        <div class="pt-3 border-t border-black/10 dark:border-white/10">
+          <b class="text-xs uppercase tracking-wider text-navy dark:text-white block mb-2.5">⚡ What to Do Right Now (3-Step Checklist):</b>
+          <div class="grid sm:grid-cols-3 gap-2.5 text-xs font-medium text-slate-800 dark:text-slate-200">
+            <div class="bg-white/85 dark:bg-black/30 p-3 rounded-xl border border-black/5 dark:border-white/10 flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-vgreen text-white font-black text-[11px] flex items-center justify-center shrink-0">1</span>
+              <span>${escapeHtml(guide.whatToDo[0] || 'Never click unsolicited links; verify via official website.')}</span>
+            </div>
+            <div class="bg-white/85 dark:bg-black/30 p-3 rounded-xl border border-black/5 dark:border-white/10 flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-vgreen text-white font-black text-[11px] flex items-center justify-center shrink-0">2</span>
+              <span>${escapeHtml(guide.whatToDo[1] || 'Confirm sender email domain matches the exact official root URL.')}</span>
+            </div>
+            <div class="bg-white/85 dark:bg-black/30 p-3 rounded-xl border border-black/5 dark:border-white/10 flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-vgreen text-white font-black text-[11px] flex items-center justify-center shrink-0">3</span>
+              <span>${escapeHtml(guide.whatToDo[2] || 'Report suspicious impersonators to your official national cyber authority.')}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center gap-2 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+          <span class="uppercase tracking-wider">Official Fraud Portals:</span>
+          <a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener noreferrer" class="text-vgreen hover:underline">🇺🇸 ReportFraud.ftc.gov ↗</a>
+          <span>•</span>
+          <a href="https://www.scamwatch.gov.au" target="_blank" rel="noopener noreferrer" class="text-vgreen hover:underline">🇦🇺 Scamwatch.gov.au ↗</a>
+          <span>•</span>
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="text-vgreen hover:underline">🇮🇳 CyberCrime.gov.in ↗</a>
+        </div>
+      </section>
+
+      <!-- Key Checklist Points -->
+      <section aria-labelledby="checklist-points-heading" class="p-5 sm:p-6 rounded-2xl bg-slate-50 dark:bg-black/25 border border-slate-200 dark:border-white/10 space-y-3">
+        <h2 id="checklist-points-heading" class="text-base sm:text-lg font-extrabold text-navy dark:text-white flex items-center gap-2">
+          <span>🔍</span> <span>Detailed Verification Checklist</span>
+        </h2>
         <ul class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
           ${guide.checklist.map(item => `
             <li class="flex items-start gap-2 bg-white/80 dark:bg-black/25 p-3 rounded-xl border border-black/5 dark:border-white/10">
